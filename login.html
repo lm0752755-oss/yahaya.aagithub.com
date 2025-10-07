@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Connexion — Demo</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <div class="hero card">
+      <h1>Bienvenue !</h1>
+      <p>Accède à ton tableau de bord. Si tu n'as pas de compte, crée-en un en cliquant sur "S'inscrire".</p>
+      <hr style="margin:18px 0;border:none;border-top:1px solid #eef6ff">
+      <p class="muted">Astuce : cette démo stocke les utilisateurs dans ton navigateur (localStorage).</p>
+    </div>
+
+    <div class="card">
+      <h3 class="form-title">Connexion</h3>
+      <div id="msg" style="height:36px"></div>
+      <div class="form-row">
+        <label for="email">E-mail</label>
+        <input id="email" type="email" placeholder="ex: alex@example.com">
+      </div>
+      <div class="form-row">
+        <label for="password">Mot de passe</label>
+        <input id="password" type="password" placeholder="Ton mot de passe">
+      </div>
+      <div class="row" style="justify-content:space-between;margin-top:8px">
+        <button id="loginBtn">Se connecter</button>
+        <a href="signup.html" class="link center">S'inscrire →</a>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+  <script>
+    const msg = document.getElementById('msg');
+    document.getElementById('loginBtn').addEventListener('click', ()=>{
+      const email = document.getElementById('email').value.trim();
+      const password = document.getElementById('password').value;
+      if(!email || !password){ showMessage(msg, 'Remplis tous les champs.'); return; }
+      const res = app.login({email, password});
+      if(!res.ok) { showMessage(msg, res.msg); return; }
+      // redirect to dashboard
+      location.href = 'dashboard.html';
+    });
+  </script>
+</body>
+</html>

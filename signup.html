@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>S'inscrire — Demo</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <div class="hero card">
+      <h1>Créer un compte</h1>
+      <p>Renseigne ton nom, prénom, e-mail et mot de passe. Après inscription tu seras redirigé vers le tableau de bord.</p>
+    </div>
+
+    <div class="card">
+      <h3 class="form-title">S'inscrire</h3>
+      <div id="msg" style="height:36px"></div>
+
+      <div class="form-row">
+        <label for="prenom">Prénom</label>
+        <input id="prenom" type="text" placeholder="Prénom">
+      </div>
+
+      <div class="form-row">
+        <label for="nom">Nom</label>
+        <input id="nom" type="text" placeholder="Nom">
+      </div>
+
+      <div class="form-row">
+        <label for="email">E-mail</label>
+        <input id="email" type="email" placeholder="ex: alex@example.com">
+      </div>
+
+      <div class="form-row">
+        <label for="password">Mot de passe (≥6 caractères)</label>
+        <input id="password" type="password" placeholder="Mot de passe">
+      </div>
+
+      <div class="row" style="justify-content:space-between;margin-top:8px">
+        <button id="signupBtn">S'inscrire</button>
+        <a href="login.html" class="link center">Se connecter →</a>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+  <script>
+    const msg = document.getElementById('msg');
+    document.getElementById('signupBtn').addEventListener('click', ()=>{
+      const prenom = document.getElementById('prenom').value.trim();
+      const nom = document.getElementById('nom').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const password = document.getElementById('password').value;
+      if(!prenom || !nom || !email || !password){ showMessage(msg, 'Remplis tous les champs.'); return; }
+      if(password.length < 6){ showMessage(msg, 'Le mot de passe doit contenir au moins 6 caractères.'); return; }
+      const res = app.signup({prenom, nom, email, password});
+      if(!res.ok){ showMessage(msg, res.msg); return; }
+      showMessage(msg, "Inscription réussie ! Redirection...", 'success');
+      setTimeout(()=> location.href = 'dashboard.html', 900);
+    });
+  </script>
+</body>
+</html>
